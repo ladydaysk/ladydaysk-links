@@ -6,10 +6,12 @@
 
   $('[data-year]').textContent = new Date().getFullYear();
 
-  /* Cliques -> dataLayer (GTM). Nome do evento: LinkClick, content_name = qual link. */
+  /* Cliques -> GA4 (gtag) e GTM (dataLayer). Evento LinkClick, content_name = qual botao. */
   window.dataLayer = window.dataLayer || [];
   $$('[data-track]').forEach(a => a.addEventListener('click', () => {
-    window.dataLayer.push({ event: 'LinkClick', content_name: a.dataset.track });
+    const nome = a.dataset.track;
+    if (typeof gtag === 'function') gtag('event', 'LinkClick', { content_name: nome, link_url: a.href });
+    window.dataLayer.push({ event: 'LinkClick', content_name: nome });
   }));
 
   const mostrarTudo = () => $$('.perfil > *, .link, .rodape').forEach(e => {
